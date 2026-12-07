@@ -51,3 +51,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Services = Prisma.ServicesModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel

@@ -231,6 +231,7 @@ export type ServicesWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Services"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Services"> | Date | string
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  orders?: Prisma.OrderListRelationFilter
 }
 
 export type ServicesOrderByWithRelationInput = {
@@ -248,6 +249,7 @@ export type ServicesOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   author?: Prisma.UserOrderByWithRelationInput
+  orders?: Prisma.OrderOrderByRelationAggregateInput
 }
 
 export type ServicesWhereUniqueInput = Prisma.AtLeast<{
@@ -268,6 +270,7 @@ export type ServicesWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Services"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Services"> | Date | string
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  orders?: Prisma.OrderListRelationFilter
 }, "id">
 
 export type ServicesOrderByWithAggregationInput = {
@@ -322,6 +325,7 @@ export type ServicesCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutServicesInput
+  orders?: Prisma.OrderCreateNestedManyWithoutServiceInput
 }
 
 export type ServicesUncheckedCreateInput = {
@@ -338,6 +342,7 @@ export type ServicesUncheckedCreateInput = {
   authorId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServicesUpdateInput = {
@@ -354,6 +359,7 @@ export type ServicesUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutServicesNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutServiceNestedInput
 }
 
 export type ServicesUncheckedUpdateInput = {
@@ -370,6 +376,7 @@ export type ServicesUncheckedUpdateInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServicesCreateManyInput = {
@@ -469,6 +476,11 @@ export type ServicesMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type ServicesScalarRelationFilter = {
+  is?: Prisma.ServicesWhereInput
+  isNot?: Prisma.ServicesWhereInput
+}
+
 export type ServicesCreateNestedManyWithoutAuthorInput = {
   create?: Prisma.XOR<Prisma.ServicesCreateWithoutAuthorInput, Prisma.ServicesUncheckedCreateWithoutAuthorInput> | Prisma.ServicesCreateWithoutAuthorInput[] | Prisma.ServicesUncheckedCreateWithoutAuthorInput[]
   connectOrCreate?: Prisma.ServicesCreateOrConnectWithoutAuthorInput | Prisma.ServicesCreateOrConnectWithoutAuthorInput[]
@@ -515,6 +527,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type ServicesCreateNestedOneWithoutOrdersInput = {
+  create?: Prisma.XOR<Prisma.ServicesCreateWithoutOrdersInput, Prisma.ServicesUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.ServicesCreateOrConnectWithoutOrdersInput
+  connect?: Prisma.ServicesWhereUniqueInput
+}
+
+export type ServicesUpdateOneRequiredWithoutOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.ServicesCreateWithoutOrdersInput, Prisma.ServicesUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.ServicesCreateOrConnectWithoutOrdersInput
+  upsert?: Prisma.ServicesUpsertWithoutOrdersInput
+  connect?: Prisma.ServicesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServicesUpdateToOneWithWhereWithoutOrdersInput, Prisma.ServicesUpdateWithoutOrdersInput>, Prisma.ServicesUncheckedUpdateWithoutOrdersInput>
+}
+
 export type ServicesCreateWithoutAuthorInput = {
   id?: string
   title: string
@@ -528,6 +554,7 @@ export type ServicesCreateWithoutAuthorInput = {
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutServiceInput
 }
 
 export type ServicesUncheckedCreateWithoutAuthorInput = {
@@ -543,6 +570,7 @@ export type ServicesUncheckedCreateWithoutAuthorInput = {
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServicesCreateOrConnectWithoutAuthorInput = {
@@ -589,6 +617,86 @@ export type ServicesScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Services"> | Date | string
 }
 
+export type ServicesCreateWithoutOrdersInput = {
+  id?: string
+  title: string
+  categories: string
+  subcategories: string
+  description?: string | null
+  tags?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  packages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  faq?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  published?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  author: Prisma.UserCreateNestedOneWithoutServicesInput
+}
+
+export type ServicesUncheckedCreateWithoutOrdersInput = {
+  id?: string
+  title: string
+  categories: string
+  subcategories: string
+  description?: string | null
+  tags?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  packages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  faq?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  published?: boolean
+  authorId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ServicesCreateOrConnectWithoutOrdersInput = {
+  where: Prisma.ServicesWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServicesCreateWithoutOrdersInput, Prisma.ServicesUncheckedCreateWithoutOrdersInput>
+}
+
+export type ServicesUpsertWithoutOrdersInput = {
+  update: Prisma.XOR<Prisma.ServicesUpdateWithoutOrdersInput, Prisma.ServicesUncheckedUpdateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.ServicesCreateWithoutOrdersInput, Prisma.ServicesUncheckedCreateWithoutOrdersInput>
+  where?: Prisma.ServicesWhereInput
+}
+
+export type ServicesUpdateToOneWithWhereWithoutOrdersInput = {
+  where?: Prisma.ServicesWhereInput
+  data: Prisma.XOR<Prisma.ServicesUpdateWithoutOrdersInput, Prisma.ServicesUncheckedUpdateWithoutOrdersInput>
+}
+
+export type ServicesUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.StringFieldUpdateOperationsInput | string
+  subcategories?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  packages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  faq?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.UserUpdateOneRequiredWithoutServicesNestedInput
+}
+
+export type ServicesUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.StringFieldUpdateOperationsInput | string
+  subcategories?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  packages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  faq?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ServicesCreateManyAuthorInput = {
   id?: string
   title: string
@@ -617,6 +725,7 @@ export type ServicesUpdateWithoutAuthorInput = {
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutServiceNestedInput
 }
 
 export type ServicesUncheckedUpdateWithoutAuthorInput = {
@@ -632,6 +741,7 @@ export type ServicesUncheckedUpdateWithoutAuthorInput = {
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServicesUncheckedUpdateManyWithoutAuthorInput = {
@@ -650,6 +760,35 @@ export type ServicesUncheckedUpdateManyWithoutAuthorInput = {
 }
 
 
+/**
+ * Count Type ServicesCountOutputType
+ */
+
+export type ServicesCountOutputType = {
+  orders: number
+}
+
+export type ServicesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  orders?: boolean | ServicesCountOutputTypeCountOrdersArgs
+}
+
+/**
+ * ServicesCountOutputType without action
+ */
+export type ServicesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServicesCountOutputType
+   */
+  select?: Prisma.ServicesCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ServicesCountOutputType without action
+ */
+export type ServicesCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderWhereInput
+}
+
 
 export type ServicesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -666,6 +805,8 @@ export type ServicesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   createdAt?: boolean
   updatedAt?: boolean
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  orders?: boolean | Prisma.Services$ordersArgs<ExtArgs>
+  _count?: boolean | Prisma.ServicesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["services"]>
 
 export type ServicesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -721,6 +862,8 @@ export type ServicesSelectScalar = {
 export type ServicesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "categories" | "subcategories" | "description" | "tags" | "images" | "packages" | "faq" | "published" | "authorId" | "createdAt" | "updatedAt", ExtArgs["result"]["services"]>
 export type ServicesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  orders?: boolean | Prisma.Services$ordersArgs<ExtArgs>
+  _count?: boolean | Prisma.ServicesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ServicesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -733,6 +876,7 @@ export type $ServicesPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "Services"
   objects: {
     author: Prisma.$UserPayload<ExtArgs>
+    orders: Prisma.$OrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1143,6 +1287,7 @@ readonly fields: ServicesFieldRefs;
 export interface Prisma__ServicesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  orders<T extends Prisma.Services$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Services$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1581,6 +1726,30 @@ export type ServicesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Services to delete.
    */
   limit?: number
+}
+
+/**
+ * Services.orders
+ */
+export type Services$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Order
+   */
+  select?: Prisma.OrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Order
+   */
+  omit?: Prisma.OrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderInclude<ExtArgs> | null
+  where?: Prisma.OrderWhereInput
+  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
+  cursor?: Prisma.OrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
 }
 
 /**

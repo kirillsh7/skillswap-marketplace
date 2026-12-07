@@ -1,11 +1,21 @@
 import { prisma } from '@/lib/prisma/prisma'
 import { notFound } from 'next/navigation'
+import { OrderButton } from '@/features'
 
 export default async function ServicesDetailPage({ params }: { params: { id: string } }) {
   const { id } = await params
   const services = await prisma.services.findUnique({
     where: { id },
-    include: { author: true },
+    include: {
+      author: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
+    },
   })
 
   if (!services) {
@@ -90,6 +100,12 @@ export default async function ServicesDetailPage({ params }: { params: { id: str
                         ))}
                       </ul>
                     )}
+                    <div className='mt-4 pt-4 border-t border-outline-variant'>
+                      <OrderButton
+                        serviceId={services.id}
+                        price={Number(pkg.price) || 0}
+                      />
+                    </div>
                   </div>
                 </div>
               ))}
