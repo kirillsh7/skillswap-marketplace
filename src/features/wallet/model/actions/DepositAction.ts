@@ -10,12 +10,21 @@ export const depositFunds = async (amount: number) => {
 
   if (amount <= 0) return { error: 'Сумма должна быть больше 0' }
 
-  await prisma.user.update({
-    where: { id: session.user.id },
-    data: { balance: { increment: amount } },
-  })
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: session.user.id },
+      data: { balance: { increment: amount } },
+    }),
+    prisma.transaction.create({
+      data: {
+        amount: amount,
+        type: 'DEPOSIT',
+        description: 'Пополнение кошелька',
+        userId: session.user.id,
+      },
+    }),
+  ])
 
-  // Обновляем кэш страниц, где отображается баланс (хедер, профиль)
   revalidatePath('/profile')
   revalidatePath('/')
 

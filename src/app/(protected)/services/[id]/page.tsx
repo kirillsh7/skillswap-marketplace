@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma/prisma'
 import { notFound } from 'next/navigation'
 import { OrderButton } from '@/features'
 import { ShieldCheck, Star, MessageSquare, Image as ImageIcon, CheckCircle2 } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function ServicesDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -240,10 +241,15 @@ export default async function ServicesDetailPage({ params }: { params: Promise<{
               </div>
               <div className='overflow-hidden min-w-0'>
                 <div className='flex items-center gap-1.5'>
-                  <p className='font-bold text-on-surface text-base truncate'>
-                    {services.author.firstName || services.author.email}
-                  </p>
-                  <ShieldCheck className='w-4 h-4 text-green-500 shrink-0' />
+                  <Link
+                    href={`/users/${services.author.id}`}
+                    className='flex items-center gap-1.5 hover:opacity-80 transition-opacity'
+                  >
+                    <p className='font-bold text-on-surface text-base truncate'>
+                      {services.author.firstName || services.author.email}
+                    </p>
+                    <ShieldCheck className='w-4 h-4 text-green-500 shrink-0' />
+                  </Link>
                 </div>
                 <p className='text-xs text-on-surface-variant mb-1'>В сети</p>
                 <div className='flex items-center gap-1 text-sm'>

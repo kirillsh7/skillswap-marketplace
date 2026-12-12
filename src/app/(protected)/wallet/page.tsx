@@ -2,8 +2,8 @@ import { prisma } from '@/lib/prisma/prisma'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { redirect } from 'next/navigation'
-import { Wallet, ArrowUpFromLine, ArrowDownToLine, Plus } from 'lucide-react'
-import { DepositButton } from '@/features/wallet'
+import { Wallet, ArrowUpFromLine, ArrowDownToLine } from 'lucide-react'
+import { DepositButton, WithdrawButton } from '@/features'
 
 export default async function WalletPage() {
   const session = await getServerSession(authOptions)
@@ -23,7 +23,6 @@ export default async function WalletPage() {
     <div className='container mx-auto py-8 space-y-6 max-w-4xl px-4'>
       <h1 className='text-3xl font-extrabold mb-8'>Кошелёк</h1>
 
-      {/* Темная карточка баланса (в стиле твоего сайта) */}
       <div className='bg-[#0b1b3d] text-white rounded-3xl p-8 relative overflow-hidden shadow-xl'>
         <div className='absolute top-0 right-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl'></div>
 
@@ -36,22 +35,14 @@ export default async function WalletPage() {
           <p className='text-5xl font-extrabold mb-2'>{user.balance.toLocaleString('ru-RU')} ₽</p>
           <p className='text-sm text-white/60 mb-8'>Средства для безопасных сделок (Эскроу)</p>
 
-          {/* Ряд с кнопками */}
           <div className='flex flex-wrap items-center gap-3'>
-            {/* Обертка для DepositButton, чтобы он выглядел как обычная кнопка на этом фоне */}
-            <div className='[&>div]:bg-primary [&>div]:border-none [&>div]:text-white [&>div>div>p]:hidden [&>div>div>div]:bg-white/20 [&>div>div>div]:text-white [&_svg]:text-white'>
-              <DepositButton currentBalance={user.balance} />
-            </div>
+            <DepositButton />
 
-            <button className='flex items-center gap-2 px-6 py-2.5 rounded-xl border border-white/20 text-white font-medium hover:bg-white/10 transition-colors'>
-              <ArrowUpFromLine className='w-4 h-4' />
-              Вывести
-            </button>
+            <WithdrawButton />
           </div>
         </div>
       </div>
 
-      {/* История операций */}
       <div className='bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/30 p-6'>
         <h2 className='text-xl font-bold mb-6'>История операций</h2>
 
