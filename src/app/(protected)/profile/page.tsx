@@ -16,6 +16,7 @@ import {
   CalendarDays,
   Briefcase,
   Tag,
+  ShoppingBag,
 } from 'lucide-react'
 
 export default async function ProfilePage() {
@@ -30,6 +31,7 @@ export default async function ProfilePage() {
       lastName: true,
       role: true,
       createdAt: true,
+      balance: true,
       services: {
         select: {
           id: true,
@@ -58,7 +60,6 @@ export default async function ProfilePage() {
     tags.forEach(t => allTags.add(t))
   })
 
-  // Средняя цена: берём первый пакет каждого заказа и считаем среднее
   const prices = user.services
     .map(service => {
       const packages = (service.packages as any[]) || []
@@ -75,8 +76,7 @@ export default async function ProfilePage() {
   const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || 'Пользователь'
 
   return (
-    <div className='container mx-auto py-8 space-y-6'>
-      {/* Обложка профиля */}
+    <div className='container mx-auto py-8 space-y-6 max-w-6xl px-4'>
       <div className='bg-surface-container-lowest rounded-3xl shadow-ambient overflow-hidden'>
         <div className='h-40 bg-gradient-to-r from-primary to-primary-container relative'>
           <div className='absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/20 to-transparent' />
@@ -104,7 +104,15 @@ export default async function ProfilePage() {
                 </div>
               </div>
             </div>
-            <div className='flex gap-3'>
+
+            <div className='flex flex-wrap gap-3'>
+              <Link
+                href='/profile/orders'
+                className='flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors'
+              >
+                <ShoppingBag className='w-4 h-4' />
+                Мои заказы
+              </Link>
               <button className='flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors'>
                 <Settings className='w-4 h-4' />
                 Настройки
@@ -121,7 +129,6 @@ export default async function ProfilePage() {
         </div>
       </div>
 
-      {/* Статистика */}
       <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
         <div className='bg-surface-container-lowest rounded-2xl p-5 shadow-ambient'>
           <div className='flex items-center justify-between'>
@@ -153,7 +160,6 @@ export default async function ProfilePage() {
         </div>
       </div>
 
-      {/* Навыки (теги) */}
       {allTags.size > 0 && (
         <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient'>
           <h2 className='text-xl font-semibold mb-4 flex items-center gap-2'>
@@ -173,7 +179,6 @@ export default async function ProfilePage() {
         </div>
       )}
 
-      {/* Контакты */}
       <div className='grid md:grid-cols-2 gap-4'>
         <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient flex items-center gap-3'>
           <Mail className='w-6 h-6 text-primary' />
@@ -191,12 +196,11 @@ export default async function ProfilePage() {
         </div>
       </div>
 
-      {/* Последние услуги */}
       <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient'>
         <div className='flex items-center justify-between mb-4'>
           <h2 className='text-xl font-semibold'>Последние услуги</h2>
           <Link
-            href='/dashboard/my-services'
+            href='/profile/services'
             className='text-primary hover:underline flex items-center gap-1'
           >
             Все услуги <ArrowRight className='w-4 h-4' />

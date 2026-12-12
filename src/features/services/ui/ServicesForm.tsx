@@ -25,8 +25,9 @@ import {
   X,
 } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { updateService } from '../model/actions/UpdateServiceAction'
 
-export const ServicesForm = () => {
+export const ServicesForm = ({ initialData }: { initialData?: any }) => {
   const steps = [
     { id: 1, title: 'Основное', icon: FileText },
     { id: 2, title: 'Галерея', icon: ImageIcon },
@@ -53,9 +54,18 @@ export const ServicesForm = () => {
   } = useForm<ServicesFormData>({
     resolver: zodResolver(ServicesSchema),
     mode: 'onChange',
-    defaultValues: {
-      packages: [],
-    },
+    defaultValues: initialData
+      ? {
+          title: initialData.title,
+          categories: initialData.categories,
+          subcategories: initialData.subcategories,
+          description: initialData.description,
+          tags: initialData.tags || [],
+          packages: initialData.packages || [],
+        }
+      : {
+          packages: [],
+        },
   })
 
   const tags = watch('tags') ?? []
@@ -134,18 +144,38 @@ export const ServicesForm = () => {
   }
 
   async function onSubmit(data: ServicesFormData) {
-    const formData = new FormData()
-    formData.append('title', data.title)
-    formData.append('categories', data.categories)
-    formData.append('subcategories', data.subcategories)
-    formData.append('description', data.description || '')
-    formData.append('tags', JSON.stringify(data.tags || []))
-    formData.append('packages', JSON.stringify(data.packages || []))
-    formData.append('faq', JSON.stringify(faqsFields || []))
+    let isSuccess = false
 
-    imageFiles.forEach(file => formData.append('images', file))
-    const result = await ServicesAction(formData)
-    if (result.success) {
+    try {
+      const formData = new FormData()
+      formData.append('title', data.title)
+      formData.append('categories', data.categories)
+      formData.append('subcategories', data.subcategories)
+      formData.append('description', data.description || '')
+      formData.append('tags', JSON.stringify(data.tags || []))
+      formData.append('packages', JSON.stringify(data.packages || []))
+      formData.append('faq', JSON.stringify(faqsFields || []))
+
+      imageFiles.forEach(file => formData.append('images', file))
+
+      let result
+      if (initialData?.id) {
+        result = await updateService(initialData.id, formData)
+      } else {
+        result = await ServicesAction(formData)
+      }
+
+      if (result.success) {
+        isSuccess = true
+      } else {
+        alert(result.error || 'Произошла ошибка при сохранении')
+      }
+    } catch (error) {
+      console.error(error)
+      alert('Критическая ошибка сервера')
+    }
+
+    if (isSuccess) {
       reset()
       setImageFiles([])
       setImagePreviews([])
@@ -163,7 +193,6 @@ export const ServicesForm = () => {
 
   return (
     <>
-      {/* Header */}
       <div className='flex items-center justify-between mb-8'>
         <div className='flex items-center gap-4'>
           <Link
@@ -179,7 +208,6 @@ export const ServicesForm = () => {
         </div>
       </div>
 
-      {/* Progress Steps */}
       <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient mb-8'>
         <div className='flex items-center justify-between'>
           {steps.map((s, index) => (
@@ -227,14 +255,12 @@ export const ServicesForm = () => {
         </div>
       </div>
 
-      {/* Step Content */}
       <div className='bg-surface-container-lowest rounded-2xl shadow-ambient overflow-hidden'>
         <form
           ref={formRef}
           className='lg:p-8 py-0 space-y-6'
           onSubmit={handleSubmit(onSubmit, onError)}
         >
-          {/* Step 1: Basic Info */}
           {step === 1 && (
             <>
               <div>
@@ -243,7 +269,6 @@ export const ServicesForm = () => {
                   Опишите вашу услугу максимально подробно
                 </p>
               </div>
-              {/* Title*/}
               <div className='space-y-2'>
                 <label className='block text-sm font-medium text-on-surface'>
                   Название услуги
@@ -265,7 +290,6 @@ export const ServicesForm = () => {
                 </div>
               </div>
 
-              {/* Category */}
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                 <div className='space-y-2'>
                   <label className='block text-sm font-medium text-on-surface'>
@@ -310,7 +334,6 @@ export const ServicesForm = () => {
                 </div>
               </div>
 
-              {/* Description */}
               <div className='space-y-2'>
                 <label className='block text-sm font-medium text-on-surface'>
                   Описание
@@ -334,7 +357,6 @@ export const ServicesForm = () => {
                 </div>
               </div>
 
-              {/* Tags */}
               <div className='space-y-2'>
                 <label className='block text-sm font-medium text-on-surface'>
                   Теги
@@ -381,7 +403,6 @@ export const ServicesForm = () => {
             </>
           )}
 
-          {/* Step 2: Gallery */}
           {step === 2 && (
             <>
               <div className='p-6 lg:p-8 space-y-6'>
@@ -392,7 +413,6 @@ export const ServicesForm = () => {
                   </p>
                 </div>
 
-                {/* Upload Area */}
                 <div
                   className='border-2 border-dashed border-outline-variant rounded-2xl p-8 text-center cursor-pointer hover:border-primary/50 hover:bg-surface-container-low/50 transition-all'
                   onClick={handleButtonClick}
@@ -404,7 +424,6 @@ export const ServicesForm = () => {
                   <p className='text-sm text-on-surface-variant'>или перетащите файлы сюда</p>
                   <p className='text-xs text-on-surface-variant mt-2'>PNG, JPG до 5MB</p>
                 </div>
-                {/* Hidden File Input */}
                 <input
                   type='file'
                   accept='image/png, image/jpeg, image/jpg'
@@ -414,7 +433,6 @@ export const ServicesForm = () => {
                   ref={imageUploadInput}
                 />
               </div>
-              {/* Область для превью */}
               <div className='grid grid-cols-2 sm:grid-cols-3 gap-4'>
                 {imagePreviews.map((src, idx) => (
                   <div
@@ -438,7 +456,6 @@ export const ServicesForm = () => {
               </div>
             </>
           )}
-          {/* Step 3: Packages */}
           {step === 3 && (
             <div className='p-6 lg:p-8 space-y-6'>
               <div>
@@ -476,7 +493,6 @@ export const ServicesForm = () => {
                         </button>
                       </div>
 
-                      {/* Название пакета */}
                       <div className='space-y-2'>
                         <label className='block text-sm font-medium text-on-surface'>
                           Название пакета
@@ -489,7 +505,6 @@ export const ServicesForm = () => {
                         />
                       </div>
 
-                      {/* Цена, Срок, Правки */}
                       <div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
                         <div className='space-y-2'>
                           <label className='block text-sm font-medium text-on-surface'>
@@ -541,7 +556,6 @@ export const ServicesForm = () => {
                         </div>
                       </div>
 
-                      {/* Описание пакета */}
                       <div className='space-y-2'>
                         <label className='block text-sm font-medium text-on-surface'>
                           Краткое описание пакета
@@ -555,7 +569,6 @@ export const ServicesForm = () => {
                         />
                       </div>
 
-                      {/* Что входит */}
                       <div className='space-y-2'>
                         <label className='block text-sm font-medium text-on-surface'>
                           Что входит
@@ -603,7 +616,6 @@ export const ServicesForm = () => {
                   )
                 })}
 
-                {/* Кнопка добавления нового пакета */}
                 {packagesFields.length < 5 && (
                   <button
                     type='button'
@@ -693,7 +705,6 @@ export const ServicesForm = () => {
             </div>
           )}
         </form>
-        {/* Navigation */}
         <div className='flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4 border-t border-outline-variant bg-surface-container-lowest'>
           <button
             onClick={() => setStep(prev => prev - 1)}

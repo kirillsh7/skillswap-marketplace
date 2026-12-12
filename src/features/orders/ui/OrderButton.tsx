@@ -1,23 +1,22 @@
 'use client'
 
 import { useState } from 'react'
-import { OrderAction } from '../model/actions/OrderAction'
+import { OrderAction } from '../../orders/model/actions/OrderAction'
+import { useRouter } from 'next/navigation' // <-- Добавили импорт
 
 export const OrderButton = ({ serviceId, price }: { serviceId: string; price: number }) => {
   const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
 
   const handleOrder = async () => {
     setIsLoading(true)
-
-    // Вызываем наш Server Action
     const result = await OrderAction(serviceId, price)
-
     setIsLoading(false)
 
     if (!result.success) {
       alert(result.error)
     } else {
-      alert('Ура! Заказ успешно создан.')
+      router.push(`/orders/${result.orderId}`)
     }
   }
 

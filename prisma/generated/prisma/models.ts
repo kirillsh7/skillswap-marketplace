@@ -11,4 +11,7 @@
 export type * from './models/User'
 export type * from './models/Services'
 export type * from './models/Order'
+export type * from './models/Review'
+export type * from './models/Message'
+export type * from './models/Transaction'
 export type * from './commonInputTypes'

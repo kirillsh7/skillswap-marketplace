@@ -8,16 +8,21 @@ datasource db {
 }
 
 model User {
-  id        String     @id @default(cuid())
-  firstName String?
-  lastName  String?
-  role      Role
-  email     String     @unique
-  password  String
-  services  Services[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime?  @updatedAt
-  orders    Order[]    @relation("ClientOrders")
+  id              String        @id @default(cuid())
+  firstName       String?
+  lastName        String?
+  role            Role
+  email           String        @unique
+  password        String
+  services        Services[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime?     @updatedAt
+  orders          Order[]       @relation("ClientOrders")
+  messages        Message[]
+  balance         Float         @default(50000)
+  reviewsWritten  Review[]      @relation("ReviewsWritten")
+  reviewsReceived Review[]      @relation("ReviewsReceived")
+  transactions    Transaction[]
 }
 
 model Services {
@@ -46,8 +51,52 @@ model Order {
   serviceId String
   service   Services @relation(fields: [serviceId], references: [id])
   price     Float
+
+  isPaid Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+  review    Review?
+}
+
+model Review {
+  id     String  @id @default(cuid())
+  rating Int
+  text   String?
+
+  orderId String @unique
+  order   Order  @relation(fields: [orderId], references: [id])
+
+  authorId String
+  author   User   @relation("ReviewsWritten", fields: [authorId], references: [id])
+
+  targetId String
+  target   User   @relation("ReviewsReceived", fields: [targetId], references: [id])
+
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  text      String
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Transaction {
+  id          String  @id @default(cuid())
+  amount      Float
+  type        String
+  description String?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
 }
 
 enum Role {

@@ -51,12 +51,11 @@ export const UserAction = () => {
         <>
           <div className='hidden md:flex gap-4'>
             <IconButton icon={<Bell />} />
-            <IconButton icon={<Wallet />} />
+            <Link href={ROUTES.WALLET}>
+              <IconButton icon={<Wallet />} />
+            </Link>
           </div>
 
-          <GhostButton>
-            <Link href={ROUTES.WALLET}>Мой кошелёк</Link>
-          </GhostButton>
           <PrimaryButton>
             <Link href={`${ROUTES.SERVICES}/create`}>Разместить услугу</Link>
           </PrimaryButton>
