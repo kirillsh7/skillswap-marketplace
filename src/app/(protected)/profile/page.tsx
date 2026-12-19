@@ -17,10 +17,12 @@ import {
   Briefcase,
   Tag,
   ShoppingBag,
+  TrendingUp,
 } from 'lucide-react'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
+  if (!session?.user?.id) redirect('/login')
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
@@ -77,19 +79,26 @@ export default async function ProfilePage() {
 
   return (
     <div className='container mx-auto py-8 space-y-6 max-w-6xl px-4'>
+      {/* ШАПКА ПРОФИЛЯ */}
       <div className='bg-surface-container-lowest rounded-3xl shadow-ambient overflow-hidden'>
+        {/* Синий баннер */}
         <div className='h-40 bg-gradient-to-r from-primary to-primary-container relative'>
           <div className='absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/20 to-transparent' />
         </div>
-        <div className='px-6 md:px-10 pb-6 -mt-14 relative'>
-          <div className='flex flex-col md:flex-row md:items-end md:justify-between gap-4'>
-            <div className='flex items-end gap-4'>
-              <div className='w-28 h-28 rounded-full border-4 border-surface-container-lowest bg-surface-container flex items-center justify-center text-4xl font-bold text-on-surface shrink-0'>
+
+        {/* Контент шапки */}
+        <div className='px-6 md:px-10 pb-6 relative'>
+          <div className='flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6'>
+            {/* Левая часть: Аватар + Имя */}
+            <div className='flex flex-col sm:flex-row sm:items-end gap-4 w-full lg:w-auto'>
+              {/* Аватарка выезжает вверх */}
+              <div className='-mt-14 w-28 h-28 rounded-full border-4 border-surface-container-lowest bg-surface-container flex items-center justify-center text-4xl font-bold text-on-surface shrink-0 relative z-10 shadow-sm'>
                 {initials}
               </div>
+              {/* Текст теперь на белом фоне */}
               <div className='pb-1'>
                 <h1 className='text-2xl md:text-3xl font-bold text-on-surface'>{fullName}</h1>
-                <div className='flex items-center gap-2 mt-1'>
+                <div className='flex flex-wrap items-center gap-2 mt-1'>
                   <span className='bg-secondary-container/30 text-on-secondary-container text-sm px-3 py-1 rounded-full font-medium'>
                     {user.role === 'ADMIN' ? 'Администратор' : 'Исполнитель'}
                   </span>
@@ -105,21 +114,29 @@ export default async function ProfilePage() {
               </div>
             </div>
 
-            <div className='flex flex-wrap gap-3'>
+            {/* Правая часть: Кнопки (теперь с flex-wrap и правильной шириной) */}
+            <div className='flex flex-wrap gap-2 pb-1 w-full lg:w-auto lg:justify-end'>
+              <Link
+                href='/profile/dashboard'
+                className='flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0b1b3d] text-white text-sm font-medium hover:opacity-90 transition-opacity'
+              >
+                <TrendingUp className='w-4 h-4' />
+                Дашборд
+              </Link>
               <Link
                 href='/profile/orders'
-                className='flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors'
+                className='flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors'
               >
                 <ShoppingBag className='w-4 h-4' />
                 Мои заказы
               </Link>
-              <button className='flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest transition-colors'>
+              <button className='flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-highest transition-colors'>
                 <Settings className='w-4 h-4' />
                 Настройки
               </button>
               <Link
                 href={ROUTES.SERVICES}
-                className='flex items-center gap-2 px-5 py-2.5 rounded-full gradient-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity'
+                className='flex items-center gap-1.5 px-3 py-2 rounded-full gradient-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity'
               >
                 <Plus className='w-4 h-4' />
                 Создать услугу
@@ -129,6 +146,7 @@ export default async function ProfilePage() {
         </div>
       </div>
 
+      {/* СТАТИСТИКА */}
       <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
         <div className='bg-surface-container-lowest rounded-2xl p-5 shadow-ambient'>
           <div className='flex items-center justify-between'>
@@ -160,6 +178,7 @@ export default async function ProfilePage() {
         </div>
       </div>
 
+      {/* ТЕГИ */}
       {allTags.size > 0 && (
         <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient'>
           <h2 className='text-xl font-semibold mb-4 flex items-center gap-2'>
@@ -179,6 +198,7 @@ export default async function ProfilePage() {
         </div>
       )}
 
+      {/* КОНТАКТЫ */}
       <div className='grid md:grid-cols-2 gap-4'>
         <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient flex items-center gap-3'>
           <Mail className='w-6 h-6 text-primary' />
@@ -196,6 +216,7 @@ export default async function ProfilePage() {
         </div>
       </div>
 
+      {/* ПОСЛЕДНИЕ УСЛУГИ */}
       <div className='bg-surface-container-lowest rounded-2xl p-6 shadow-ambient'>
         <div className='flex items-center justify-between mb-4'>
           <h2 className='text-xl font-semibold'>Последние услуги</h2>

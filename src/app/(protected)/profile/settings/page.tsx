@@ -41,7 +41,7 @@ export default function SettingsPage() {
   }
 
   if (!user) {
-    return null // или редирект
+    return null
   }
 
   async function handleProfileSubmit(event: React.FormEvent<HTMLFormElement>) {

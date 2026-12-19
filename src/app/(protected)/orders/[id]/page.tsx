@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { notFound, redirect } from 'next/navigation'
 import { OrderStatusButtons, ReviewForm } from '@/features'
-import { ChatForm } from '@/features/services/ui/ChatForm'
+import { ChatForm } from '@/features'
 import { Star } from 'lucide-react'
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
